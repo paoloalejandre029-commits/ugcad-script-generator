@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20251f">
+<title>TRIPPLE HOOK UGC AD TEMPLATE + PRODUCT CONSISTENCY</title>
+<style>
+:root{--ink:#20251f;--muted:#6d746c;--paper:#f4f2ec;--card:#fffefa;--line:#deded4;--olive:#536344;--olive-dark:#394833;--gold:#c59a50;--soft:#e9ecdf;--shadow:0 14px 38px rgba(35,40,30,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+.shell{max-width:1100px;margin:auto;padding:34px 22px 54px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--olive-dark)}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--olive);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:19px}
+.local{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:#fbfaf6}
+.hero{padding:34px 36px 30px;border-radius:20px;background:#242b24;color:#f7f5ed;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(217,190,133,.22);border-radius:50%;right:-72px;top:-125px;box-shadow:0 0 0 24px rgba(217,190,133,.04),0 0 0 52px rgba(217,190,133,.035)}
+.eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#d4bd8d;font-weight:750}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,5vw,48px);line-height:1.04;letter-spacing:-.035em;font-weight:500;max-width:760px;margin:12px 0}
+.hero p{color:#c6cabe;max-width:650px;margin:0;font-size:14px}
+.hero-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
+.pill{font-size:11px;color:#e9e5d9;border:1px solid #596052;border-radius:99px;padding:6px 10px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:22px;margin-top:22px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:25px;box-shadow:0 5px 20px rgba(35,40,30,.035)}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:22px}
+h2{font-family:Georgia,serif;font-size:25px;font-weight:500;margin:0 0 5px}
+.sub{font-size:12px;color:var(--muted);margin:0}
+.step{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--olive);border:1px solid #d8dfd0;background:#f0f3eb;padding:7px 9px;border-radius:7px;white-space:nowrap}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:750;color:#3c4539}
+input,select{width:100%;border:1px solid #d9dcd2;border-radius:9px;background:#fff;padding:12px 13px;color:var(--ink);font:inherit;font-size:13px;outline:none;min-height:45px;transition:border .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(83,99,68,.12)}
+input::placeholder{color:#92978d}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23536444' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:35px}
+.hint{font-size:10px;color:#82877d;margin-top:-2px}
+.fixed{background:#f2f2eb;border:1px solid #e2e2d8;border-radius:9px;padding:11px 12px;font-size:12px;color:#4f5949}
+.action-row{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:13px 19px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:transform .15s,background .15s}
+button:active{transform:translateY(1px)}
+.primary{background:var(--olive);color:#fff;box-shadow:0 5px 13px rgba(57,72,51,.18)}
+.primary:hover{background:var(--olive-dark)}
+.secondary{background:#eeefe9;color:#3f493a;border:1px solid #dfe2d8}
+.status{font-size:11px;color:var(--muted);min-height:16px}
+.side{display:flex;flex-direction:column;gap:14px}
+.sidecard{background:#e9ecdf;border:1px solid #dce1d2;border-radius:15px;padding:19px}
+.sidecard.dark{background:#30392e;color:#f3f1e9;border-color:#30392e}
+.side-title{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--olive);margin-bottom:12px}
+.dark .side-title{color:#d5bc8a}
+.hook-list{display:flex;flex-direction:column;gap:12px}
+.hook{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:start}
+.num{width:25px;height:25px;border-radius:50%;background:#d6ddcb;color:#43523a;display:grid;place-items:center;font-size:11px;font-weight:800}
+.hook b{display:block;font-size:12px;margin-bottom:2px}
+.hook span{display:block;color:#687263;font-size:11px}
+.dark .hook span{color:#c2c9b9}
+.dark .num{background:#59674e;color:#fff}
+.speed{font-family:Georgia,serif;font-size:28px;color:#f0d9a8;margin:2px 0}
+.speednote{font-size:11px;color:#c6cabe}
+.note{font-size:11px;color:#677062;line-height:1.55}
+.output-panel{display:none;margin-top:20px;border:1px solid #d9dcd2;border-radius:12px;background:#fbfaf6;padding:14px}
+.output-panel.visible{display:block}
+.output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+.output-head strong{font-size:12px}
+.output-help{font-size:11px;color:#687263;margin:0 0 10px}
+#promptOutput{width:100%;min-height:260px;resize:vertical;border:1px solid #d9dcd2;border-radius:8px;padding:12px;background:#fff;color:#283027;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere}
+.output-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.output-actions button{flex:1}
+footer{text-align:center;margin-top:24px;color:#85897f;font-size:10px;letter-spacing:.04em}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.sidecard.dark{grid-column:1/-1}}
+@media(max-width:560px){.shell{padding:17px 13px 34px}.hero{padding:25px 22px;border-radius:15px}.panel{padding:19px 16px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.side{grid-template-columns:1fr}.sidecard.dark{grid-column:auto}.topline{margin-bottom:17px}.local{font-size:9px}.action-row button{width:100%}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline">
+    <div class="brand"><div class="mark">T</div><span>Studio tools / UGC systems</span></div>
+    <div class="local">OFFLINE • NO ACCOUNT REQUIRED</div>
+  </div>
+  <header class="hero">
+    <div class="eyebrow">Short-form conversion framework</div>
+    <h1>TRIPPLE HOOK UGC AD TEMPLATE + PRODUCT CONSISTENCY</h1>
+    <p>Build a tightly paced, 10-second UGC video prompt. Add your product details, choose a presenter and language, then copy the complete production prompt.</p>
+    <div class="hero-foot"><span class="pill">10-second format</span><span class="pill">9:16 vertical</span><span class="pill">Triple Hook method</span><span class="pill">Product identity lock</span></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Build your ad prompt</h2><p class="sub">Complete the fields below. Your choices are inserted into the full prompt.</p></div>
+        <span class="step">01 / INPUT</span>
+      </div>
+      <form id="promptForm">
+        <div class="fields">
+          <div class="field full">
+            <label for="product">Product</label>
+            <input id="product" type="text" value="Enter product name." autocomplete="off">
+          </div>
+          <div class="field full">
+            <label for="features">Main Features</label>
+            <input id="features" type="text" value="Enter main features of the product." autocomplete="off">
+          </div>
+          <div class="field full">
+            <label for="benefit">Primary Customer Benefit</label>
+            <input id="benefit" type="text" value="Enter primary benefit of the product." autocomplete="off">
+          </div>
+          <div class="field full">
+            <label for="pain">Customer Pain Point</label>
+            <input id="pain" type="text" value="Enter a customer problem that the product can solve." autocomplete="off">
+          </div>
+          <div class="field full">
+            <label>Hook Direction</label>
+            <div class="fixed">Question-style hook using the Triple Hook Method</div>
+          </div>
+          <div class="field">
+            <label for="cta">CTA</label>
+            <select id="cta">
+              <option value="">Choose the desired CTA.</option>
+              <option>Bili na!</option><option>Order na!</option><option>Add to cart na!</option>
+              <option>I-check out na 'yan!</option><option>Habulin ang promo!</option><option>Kunin ang discount!</option>
+              <option>Sulitin ang sale!</option><option>Avail na!</option><option>Bili na bago maubos!</option>
+              <option>Limited slots lang!</option><option>Hanggang ngayon na lang!</option><option>Huwag pahuhuli!</option>
+              <option>Simulan na ngayon!</option><option>Mag-book na agad!</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="presenter">Presenter</label>
+            <select id="presenter">
+              <option value="">Choose presenter.</option>
+              <option>Random Filipino Young Teen Female UGC presenter</option>
+              <option>Random Filipino Young Teen Male UGC presenter</option>
+              <option>Random Filipino Young Adult Female UGC presenter</option>
+              <option>Random Filipino Young Adult Male UGC presenter</option>
+              <option>Random Filipino Adult Female UGC presenter</option>
+              <option>Random Filipino Adult Male UGC presenter</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="language">Language</label>
+            <select id="language">
+              <option value="">Choose presenter language.</option>
+              <option>Tagalog</option><option>Taglish</option><option>English</option><option>Cebuano</option><option>Hiligaynon</option>
+            </select>
+            <span class="hint">When English is selected, the CTA choices are translated into English in the generated prompt.</span>
+          </div>
+        </div>
+        <div class="action-row">
+          <button class="primary" type="submit">Generate &amp; Copy Prompt&nbsp; ↗</button>
+          <button class="secondary" type="button" id="reset">Reset fields</button>
+          <span class="status" id="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <section class="output-panel" id="outputPanel" aria-live="polite">
+        <div class="output-head"><strong>Your generated UGC prompt</strong><span class="step">02 / OUTPUT</span></div>
+        <p class="output-help" id="copyHelp">If automatic copying is unavailable in your offline browser, tap inside the text, choose Select all, then Copy.</p>
+        <textarea id="promptOutput" readonly spellcheck="false" aria-label="Generated UGC advertisement prompt"></textarea>
+        <div class="output-actions">
+          <button class="primary" type="button" id="copyAgain">Try copy again</button>
+          <button class="secondary" type="button" id="selectPrompt">Select all text</button>
+        </div>
+      </section>
+    </section>
+
+    <aside class="side">
+      <div class="sidecard">
+        <div class="side-title">The opening formula</div>
+        <div class="hook-list">
+          <div class="hook"><div class="num">1</div><div><b>Context</b><span>Make the product or problem instantly clear.</span></div></div>
+          <div class="hook"><div class="num">2</div><div><b>Lean / Curiosity</b><span>Give viewers a reason to want the next detail.</span></div></div>
+          <div class="hook"><div class="num">3</div><div><b>Contrarian snapback</b><span>Surprise them with a truthful new angle.</span></div></div>
+        </div>
+      </div>
+      <div class="sidecard dark">
+        <div class="side-title">Delivery discipline</div>
+        <div class="speed">190–210 <span style="font-size:13px">WPM</span></div>
+        <div class="speednote">Triple Hook • first 4 seconds</div>
+        <p class="speednote">Continuous speech, no dead air, clear pronunciation and accurate lip sync.</p>
+      </div>
+      <div class="sidecard">
+        <div class="side-title">Built for consistency</div>
+        <p class="note">The generated prompt locks the uploaded reference product's appearance and keeps one selected presenter consistent throughout the video. Upload product reference images separately in your video-generation tool.</p>
+      </div>
+    </aside>
+  </main>
+  <footer>TRIPPLE HOOK UGC AD TEMPLATE + PRODUCT CONSISTENCY · LOCAL PROMPT BUILDER</footer>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const filipinoCtas = ["Bili na!","Order na!","Add to cart na!","I-check out na 'yan!","Habulin ang promo!","Kunin ang discount!","Sulitin ang sale!","Avail na!","Bili na bago maubos!","Limited slots lang!","Hanggang ngayon na lang!","Huwag pahuhuli!","Simulan na ngayon!","Mag-book na agad!"];
+const englishCtas = ["Buy now!","Order now!","Add to cart now!","Check it out now!","Catch the promotion!","Get the discount!","Make the most of the sale!","Avail now!","Buy yours before it runs out!","Limited slots available!","Available for a limited time!","Don't miss out!","Get started today!","Book now!"];
+const ctaSelect = $("cta");
+function refreshCtas(){
+  const current = ctaSelect.value;
+  const lang = $("language").value;
+  const source = lang === "English" ? englishCtas : filipinoCtas;
+  ctaSelect.innerHTML = '<option value="">Choose the desired CTA.</option>' + source.map((v,i)=>`<option value="${v.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}">${v}</option>`).join("");
+  if(current && source.includes(current)) ctaSelect.value = current;
+}
+$("language").addEventListener("change", refreshCtas);
+function val(id){return $(id).value.trim();}
+function buildPrompt(){
+ const product=val("product"), features=val("features"), benefit=val("benefit"), pain=val("pain");
+ const cta=val("cta"), presenter=val("presenter"), language=val("language");
+ if(!product || !features || !benefit || !pain || !cta || !presenter || !language){
+   $("status").textContent="Please complete all fields before generating.";
+   const missing = ["product","features","benefit","pain","cta","presenter","language"].find(id=>!val(id));
+   if(missing) $(missing).focus();
+   return null;
+ }
+ const pronoun = presenter.toLowerCase().includes("female") ? "female" : "male";
+ const languageName = language;
+ return `TRIPPLE HOOK UGC AD TEMPLATE + PRODUCT CONSISTENCY
+
+I. OBSERVE MASTER CONSISTENCY TEMPLATE – TRIPLE HOOK METHOD
+
+VIDEO FORMAT
+• Duration: EXACTLY 10 seconds.
+• Aspect Ratio: Vertical 9:16.
+• Resolution: 4K or 8K UHD.
+• Style: Photorealistic UGC product advertisement.
+• Format: High-converting short-form social media advertisement.
+• Platform: TikTok, Facebook Reels, YouTube Shorts.
+
+REFERENCE PRODUCT
+Use the uploaded product images as the absolute visual reference.
+
+1. PRODUCT CONSISTENCY LOCK
+Maintain the exact identity and appearance of the reference product throughout the entire video.
+• Preserve the original product shape, dimensions, proportions, colors, textures, materials, packaging, labels, logos, typography, and printed details.
+• Never redesign, replace, distort, duplicate, or modify the product.
+• Maintain consistent product orientation and recognizable identifying features.
+• Ensure the product remains visually identical across all shots.
+• Do not generate fictional product features, accessories, or claims.
+• Keep all product text and branding faithful to the reference images.
+• Product handling and demonstrations must accurately represent the actual product.
+
+2. SCENE AND CHARACTER CONSISTENCY
+Use ONE consistent ${pronoun} UGC presenter throughout the entire video.
+Presenter selection: ${presenter}.
+• Maintain the same face, hairstyle, skin tone, clothing, body proportions, and voice.
+• Natural human movements, realistic hand gestures, and accurate product handling.
+• Maintain consistent lighting, environment, and background.
+• Avoid sudden scene changes, character morphing, or visual inconsistencies.
+• The presenter must maintain natural eye contact with the camera.
+• The presenter should communicate like a genuine customer sharing a valuable discovery.
+• Do not change the presenter's age presentation, gender presentation, or identity during the video.
+
+3. VIDEO SEQUENCE – TRIPLE HOOK METHOD
+
+0–4 SECONDS | TRIPLE HOOK SEQUENCE
+Execute all three psychological hook elements rapidly and naturally.
+
+HOOK 1: CONTEXT (0–1.2 seconds)
+Immediately establish what the video is about.
+• Identify the product or the specific problem it addresses.
+• Show the product immediately in the opening frame.
+• The presenter delivers a direct, relatable opening question.
+• Make the product category or topic unmistakably clear.
+
+HOOK 2: LEAN / CURIOSITY (1.2–2.5 seconds)
+Make the viewer curious enough to continue watching.
+• Introduce a desirable benefit, relatable pain point, unexpected advantage, or interesting product feature.
+• Make the viewer anticipate what the product can do for them.
+• Create an open curiosity loop without exaggerating product capabilities.
+
+HOOK 3: CONTRARIAN SNAPBACK (2.5–4 seconds)
+Break the viewer's initial expectation with an unexpected but truthful statement.
+• Challenge a common assumption about the problem or product category.
+• Introduce a surprising perspective, benefit, or practical revelation.
+• Redirect the viewer's attention toward the product demonstration.
+• Create a compelling reason to watch the next few seconds.
+
+IMPORTANT: The three hooks must form ONE cohesive spoken introduction, not three disconnected statements. Deliver them as one uninterrupted thought.
+
+4–7 SECONDS | PRODUCT SHOWCASE
+• Show the product clearly using natural close-up shots.
+• Demonstrate its actual features and functionality.
+• Highlight the strongest selling point and practical customer benefit.
+• Use realistic product handling and natural camera framing.
+• The presenter briefly explains why the product is worth considering.
+• Ensure every demonstration matches the uploaded product reference.
+
+7–10 SECONDS | CONVERSION-FOCUSED CTA
+• Return to the selected presenter holding or displaying the product.
+• Deliver a short, confident, persuasive call to action.
+• Create buying motivation without false urgency or unsupported scarcity claims.
+• End with a clear product-focused composition.
+Required spoken CTA: "${cta}"
+
+4. AUDIO, SPEAKING SPEED AND DELIVERY – STRICT REQUIREMENTS
+LANGUAGE: ${languageName}.
+PRESENTER: ${presenter}.
+
+SPEAKING SPEED AND PACING
+• Triple Hook delivery (0–4 seconds): 190–210 words per minute.
+• Product showcase (4–7 seconds): 170–190 words per minute.
+• CTA (7–10 seconds): 175–195 words per minute.
+• Overall delivery: Fast-paced, energetic, continuous, and persuasive.
+
+STRICT SPEECH DELIVERY RULES
+1. Deliver the entire Triple Hook script within the first 4 seconds.
+2. Speak continuously from the first word without unnecessary pauses, hesitation, fillers, or dramatic silence.
+3. Do not pause between Context, Lean, and Contrarian Snapback. Connect all three naturally into one uninterrupted spoken hook.
+4. Avoid slow introductions, prolonged greetings, unnecessary breathing pauses, and conversational gaps.
+5. Maintain clear pronunciation even at fast speaking speed.
+6. Do not omit, shorten, paraphrase, or skip approved script content to compensate for slow delivery.
+7. Complete the product showcase and CTA within their respective time allocations.
+8. Use natural ${languageName} conversational intonation, not robotic or artificially accelerated speech.
+9. Maintain accurate lip synchronization throughout.
+10. Background music must remain subtle and must never overpower the presenter's voice.
+
+SCRIPT LENGTH CONTROL
+Generate a concise, conversion-focused ${languageName} sales script that fits the strict 10-second duration.
+• Opening Triple Hook: approximately 12–15 words.
+• Product Showcase: approximately 8–10 words.
+• CTA: approximately 6–8 words.
+• Target total: approximately 26–33 spoken words, adjusted naturally for the selected language.
+Prioritize meaningful words over unnecessary descriptions.
+
+NO DEAD AIR RULE
+From 0.0 to 10.0 seconds, maintain continuous, tightly synchronized presenter narration. No unnecessary pauses, no silent transitions, no delayed speech initiation, and no unfinished sentences. Prioritize completing every scripted word within the exact video duration while preserving natural pronunciation and intelligibility.
+
+5. VISUAL QUALITY
+• Photorealistic UGC commercial.
+• Natural smartphone camera aesthetic.
+• Realistic skin texture and facial expressions.
+• Cinematic yet authentic lighting.
+• Sharp product details.
+• Natural depth of field.
+• Premium commercial clarity.
+• Dynamic but believable framing and transitions.
+• Strong visual emphasis on the product during the opening hook.
+
+6. STRICT NEGATIVE INSTRUCTIONS
+No product morphing, incorrect labels, altered packaging, changing colors, extra fingers, deformed hands, floating objects, duplicate products, inconsistent presenter appearance, artificial product redesign, fictional product features, unsupported claims, random text, subtitles, captions, watermarks, robotic voice, or exaggerated acting.
+
+7. FINAL OBJECTIVE
+Produce a cohesive, conversion-focused 10-second UGC advertisement using the TRIPLE HOOK METHOD.
+The opening must immediately establish CONTEXT, create a CURIOSITY LEAN, and deliver a CONTRARIAN SNAPBACK.
+The product demonstration must validate the hook, while the final CTA encourages viewers to take action.
+Prioritize immediate attention, curiosity retention, product credibility, visual consistency, and purchase intent.
+Every second must contribute to capturing attention, communicating value, or encouraging conversion.
+
+II. CREATE A 10-SECOND TRIPLE HOOK UGC PRODUCT ADVERTISEMENT
+
+Product: ${product}
+Main Features: ${features}
+Primary Customer Benefit: ${benefit}
+Customer Pain Point: ${pain}
+Hook Direction: Question-style hook using the Triple Hook Method.
+CTA: "${cta}"
+Language: ${languageName}.
+Presenter: ${presenter}.
+Video Duration: EXACTLY 10 seconds.
+Aspect Ratio: 9:16 vertical.
+
+SCRIPT GENERATION INSTRUCTIONS
+Before generating the video, construct a short ${languageName} sales script using the following sequence:
+1. CONTEXT: Start with a compelling question that immediately identifies the product or customer problem.
+2. LEAN: Introduce an interesting benefit or curiosity-inducing statement.
+3. CONTRARIAN SNAPBACK: Deliver an unexpected but truthful statement that challenges the viewer's initial assumption.
+4. SHOWCASE: Demonstrate the product's strongest actual feature and explain its customer benefit.
+5. CTA: End with the exact selected CTA: "${cta}"
+
+Make the three hook elements flow naturally as one persuasive opening.
+Avoid generic hooks, repetitive statements, exaggerated claims, and unnecessary introductions.
+Prioritize a natural, conversational ${languageName} delivery.
+Use the uploaded product images as the absolute visual reference. Maintain exact product identity, packaging, colors, labels, logos, and proportions throughout the entire video.
+Follow the complete OBSERVE MASTER CONSISTENCY TEMPLATE – TRIPLE HOOK METHOD.
+
+SPEAKING SPEED AND PACING
+• Triple Hook delivery (0–4 seconds): 190–210 WPM.
+• Product showcase (4–7 seconds): 170–190 WPM.
+• CTA (7–10 seconds): 175–195 WPM.
+• Overall delivery: Fast-paced, energetic, continuous, and persuasive.
+
+STRICT SPEECH DELIVERY RULES
+1. Deliver the entire Triple Hook script within the first 4 seconds.
+2. Speak continuously from the first word without unnecessary pauses, hesitation, fillers, or dramatic silence.
+3. Do not pause between Context, Lean, and Contrarian Snapback. Connect all three naturally into one uninterrupted spoken hook.
+4. Avoid slow introductions, prolonged greetings, unnecessary breathing pauses, and conversational gaps.
+5. Maintain clear pronunciation even at fast speaking speed.
+6. Do not omit, shorten, paraphrase, or skip approved script content to compensate for slow delivery.
+7. Complete the product showcase and CTA within their respective time allocations.
+8. Use natural ${languageName} conversational intonation, not robotic or artificially accelerated speech.
+9. Maintain accurate lip synchronization throughout.
+10. Background music must remain subtle and must never overpower the presenter's voice.
+
+CRITICAL: The presenter must finish the entire script within exactly 10 seconds. Do not extend the video duration to accommodate speech. Do not leave intentional silent gaps between sections.
+
+TIMING STRUCTURE
+0–4 seconds: Triple Hook — 190–210 WPM.
+4–7 seconds: Product showcase — 170–190 WPM.
+7–10 seconds: CTA — 175–195 WPM.
+
+Use continuous speech rather than three separately recorded hook statements. The Contrarian Snapback should immediately follow the Lean without giving viewers time to lose interest.
+
+FINAL GENERATION INSTRUCTION
+Generate the 10-second vertical UGC advertisement using the uploaded reference product images. Preserve the exact product and selected presenter identity. Apply the Triple Hook sequence, the selected language, the chosen CTA, and all pacing and consistency requirements above.`;
+}
+let latestPrompt = "";
+async function copyText(text){
+ if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+   await navigator.clipboard.writeText(text);
+   return true;
+ }
+ const area=document.createElement("textarea");
+ area.value=text;
+ area.setAttribute("readonly","");
+ area.style.position="fixed";
+ area.style.left="-9999px";
+ area.style.top="0";
+ area.style.fontSize="16px";
+ document.body.appendChild(area);
+ area.focus();
+ area.select();
+ area.setSelectionRange(0, area.value.length);
+ let ok=false;
+ try{ok=document.execCommand("copy");}catch(e){ok=false;}
+ area.remove();
+ if(!ok) throw new Error("Clipboard permission unavailable");
+ return true;
+}
+function showPrompt(text){
+ latestPrompt=text;
+ $("promptOutput").value=text;
+ $("outputPanel").classList.add("visible");
+}
+function selectGeneratedPrompt(){
+ const output=$("promptOutput");
+ output.focus();
+ output.select();
+ output.setSelectionRange(0, output.value.length);
+ $("copyHelp").textContent="The full prompt is selected. On your phone, long-press the selected text and tap Copy. On PC, press Ctrl+C (or Cmd+C).";
+}
+async function tryCopyGenerated(){
+ if(!latestPrompt) return;
+ try{
+   await copyText(latestPrompt);
+   $("status").textContent="Prompt copied successfully.";
+   $("copyHelp").textContent="Automatic copy succeeded. Your complete prompt is also available below.";
+ }catch(err){
+   $("status").textContent="Automatic copy is restricted here. Your prompt is ready below—tap Select all text, then Copy.";
+   $("copyHelp").textContent="Your browser blocks automatic clipboard access for this offline file. Tap Select all text below, then long-press the highlighted text and choose Copy.";
+   selectGeneratedPrompt();
+ }
+}
+$("promptForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const prompt=buildPrompt(); if(!prompt)return;
+ showPrompt(prompt);
+ await tryCopyGenerated();
+});
+$("copyAgain").addEventListener("click",tryCopyGenerated);
+$("selectPrompt").addEventListener("click",selectGeneratedPrompt);
+$("reset").addEventListener("click",()=>{
+ $("product").value="Enter product name.";
+ $("features").value="Enter main features of the product.";
+ $("benefit").value="Enter primary benefit of the product.";
+ $("pain").value="Enter a customer problem that the product can solve.";
+ $("cta").value="";$("presenter").value="";$("language").value="";
+ $("status").textContent="Fields reset.";
+});
+</script>
+</body>
+</html>
